@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rekaman & katalog proyek v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "projects"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/project"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshots"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot",
+        "world",
+        "config",
+        "latest",
+        "recent"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        },
+        "world": {
+          "$ref": "world_state.schema.json"
+        },
+        "config": {
+          "$ref": "#/$defs/config"
+        },
+        "latest": {
+          "type": "array",
+          "items": {
+            "$ref": "events.schema.json"
+          }
+        },
+        "recent": {
+          "type": "array",
+          "maxItems": 96,
+          "items": {
+            "$ref": "session.schema.json#/$defs/event"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "events",
+        "head_sequence"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/auditEvent"
+          }
+        },
+        "head_sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "run": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "project_id",
+        "parent_run_id",
+        "snapshot_id",
+        "fork_tick",
+        "label",
+        "head_tick",
+        "head_frame",
+        "head_sequence",
+        "head_hash",
+        "intervened"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "parent_run_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fork_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "head_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "head_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "head_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "head_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "intervened": {
+          "enum": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "snapshot_id",
+        "run_id",
+        "frame_no",
+        "tick",
+        "schema_version",
+        "scenario_version",
+        "state_hash",
+        "created_at",
+        "metadata_hash"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "frame_no": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "scenario_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metadata_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "auditSummary": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "sequence",
+        "tick",
+        "event_type",
+        "agent_id"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_type": {
+          "enum": [
+            "created",
+            "fork",
+            "move",
+            "wait",
+            "buy_food",
+            "eat",
+            "collect_food",
+            "work",
+            "rejected",
+            "add_food_12"
+          ]
+        },
+        "agent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "auditEvent": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "sequence",
+        "tick",
+        "event_type",
+        "agent_id",
+        "event_id",
+        "frame_no",
+        "payload",
+        "previous_hash",
+        "state_hash",
+        "event_hash"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_type": {
+          "enum": [
+            "created",
+            "fork",
+            "move",
+            "wait",
+            "buy_food",
+            "eat",
+            "collect_food",
+            "work",
+            "rejected",
+            "add_food_12"
+          ]
+        },
+        "agent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_no": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payload": {
+          "type": "object"
+        },
+        "previous_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "event_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "agent_id": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "events.schema.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "add_food_12"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "required": [
+                  "facility_id",
+                  "delta",
+                  "request_id"
+                ],
+                "properties": {
+                  "facility_id": {
+                    "const": "gudang"
+                  },
+                  "delta": {
+                    "const": 12
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "scenario_version",
+        "rules_version",
+        "policy_id",
+        "minutes_per_tick",
+        "rng",
+        "rules"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "scenario_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minutes_per_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rng": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "state"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "type": "null"
+            }
+          }
+        },
+        "rules": {
+          "type": "object",
+          "required": [
+            "price",
+            "wage",
+            "harvest",
+            "energy_cost"
+          ],
+          "properties": {
+            "price": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wage": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "harvest": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "energy_cost": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "name",
+        "config",
+        "active_run",
+        "version",
+        "speed",
+        "playing"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/config"
+            },
+            {
+              "type": "object",
+              "required": [
+                "seed"
+              ],
+              "properties": {
+                "seed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "active_run": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "enum": [
+            1,
+            2,
+            4
+          ]
+        },
+        "playing": {
+          "enum": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "required": [
+        "runs",
+        "snapshots",
+        "active_run_id"
+      ],
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        },
+        "active_run_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

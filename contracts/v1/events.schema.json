@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skenaloka agent decision event v1",
+  "type": "object",
+  "required": [
+    "schema_version", "event_id", "run_id", "sequence", "tick", "agent_id",
+    "observation", "memory_used", "decision", "result", "agent_after", "facility_before", "facility_after"
+  ],
+  "properties": {
+    "source_event_id":{"type":"string","description":"ID keputusan asli yang diwarisi pada frame awal cabang."},
+    "schema_version": { "const": 1 },
+    "event_id": { "$ref": "world_state.schema.json#/$defs/text" },
+    "run_id": { "$ref": "world_state.schema.json#/$defs/text" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "tick": { "type": "integer", "minimum": 1 },
+    "agent_id": { "$ref": "world_state.schema.json#/$defs/text" },
+    "observation": {
+      "type": "object", "required": ["tick", "actor", "local_facility"],
+      "properties": {
+        "tick": { "$ref": "world_state.schema.json#/$defs/count" },
+        "actor": { "$ref": "world_state.schema.json#/$defs/agent" },
+        "local_facility": { "$ref": "#/$defs/localFacility" }
+      }
+    },
+    "memory_used": { "$ref": "world_state.schema.json#/$defs/memory" },
+    "decision": {
+      "type": "object", "required": ["policy_id", "chosen_index", "candidates"],
+      "properties": {
+        "policy_id": { "$ref": "world_state.schema.json#/$defs/text" }, "chosen_index": { "const": 0 },
+        "candidates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/candidate" } }
+      }
+    },
+    "result": { "$ref": "world_state.schema.json#/$defs/result" },
+    "agent_after": { "$ref": "world_state.schema.json#/$defs/agent" },
+    "facility_before": { "$ref": "#/$defs/localFacility" },
+    "facility_after": { "$ref": "#/$defs/localFacility" }
+  },
+  "$defs": {
+    "localFacility": { "anyOf": [{ "type": "null" }, { "$ref": "world_state.schema.json#/$defs/facility" }] },
+    "candidate": {
+      "type": "object", "required": ["goal", "destination", "proposal", "score", "factors", "tie_key"],
+      "properties": {
+        "goal": { "$ref": "world_state.schema.json#/$defs/text" },
+        "destination": { "$ref": "world_state.schema.json#/$defs/text" },
+        "proposal": { "$ref": "world_state.schema.json#/$defs/proposal" },
+        "score": { "type": "integer" }, "tie_key": { "type": "string" },
+        "factors": {
+          "type": "array", "items": {
+            "type": "object", "required": ["name", "points"],
+            "properties": { "name": { "$ref": "world_state.schema.json#/$defs/text" }, "points": { "type": "integer" } }
+          }
+        }
+      }
+    }
+  }
+}

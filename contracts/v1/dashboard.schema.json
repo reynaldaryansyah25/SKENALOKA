@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Studio dan Analytics v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "active_project_id",
+        "templates",
+        "projects"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "active_project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "const": "village_food"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "persistence.schema.json#/$defs/project"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "tick",
+                  "agent_count",
+                  "scenario_id",
+                  "last_saved"
+                ],
+                "properties": {
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "agent_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "last_saved": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run",
+        "project_name",
+        "scenario",
+        "active_run_id",
+        "tick",
+        "elapsed_minutes",
+        "metrics",
+        "agents",
+        "history"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "label",
+            "head_tick"
+          ],
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "head_tick": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "project_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "world_state.schema.json#/$defs/agent"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "parent_run_id",
+        "start_tick",
+        "end_tick",
+        "limited",
+        "A",
+        "B",
+        "absolute_delta",
+        "status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limited": {
+          "type": "boolean"
+        },
+        "A": {
+          "$ref": "#/$defs/branch"
+        },
+        "B": {
+          "$ref": "#/$defs/branch"
+        },
+        "absolute_delta": {
+          "$ref": "#/$defs/metrics"
+        },
+        "status": {
+          "enum": [
+            "common_horizon",
+            "at_checkpoint",
+            "comparable"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "head_tick",
+        "tick",
+        "agent",
+        "accepted",
+        "rejected",
+        "consumed",
+        "purchases",
+        "older_before",
+        "events"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "head_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "world_state.schema.json#/$defs/agent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "purchases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "older_before": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "event"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "event": {
+          "$ref": "persistence.schema.json#/$defs/auditEvent"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "project"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "project": {
+          "allOf": [
+            {
+              "$ref": "persistence.schema.json#/$defs/project"
+            },
+            {
+              "type": "object",
+              "required": [
+                "tick",
+                "agent_count",
+                "scenario_id",
+                "last_saved"
+              ],
+              "properties": {
+                "tick": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "agent_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scenario_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "last_saved": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "required": [
+        "hungry",
+        "warehouse",
+        "consumed",
+        "purchases",
+        "agents",
+        "food",
+        "accepted",
+        "rejected"
+      ],
+      "properties": {
+        "hungry": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warehouse": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "purchases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "agents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "food": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "tick",
+        "warehouse"
+      ],
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warehouse": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "event_id",
+        "sequence",
+        "tick",
+        "agent_id",
+        "event_type",
+        "hunger_before",
+        "hunger_after",
+        "energy_before",
+        "energy_after"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "agent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hunger_before": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hunger_after": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy_before": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "energy_after": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "head_tick",
+        "metrics",
+        "interventions"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "head_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "interventions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "facility_id",
+              "delta",
+              "tick",
+              "event_id",
+              "request_id"
+            ],
+            "properties": {
+              "facility_id": {
+                "const": "gudang"
+              },
+              "delta": {
+                "const": 12
+              },
+              "tick": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "request_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

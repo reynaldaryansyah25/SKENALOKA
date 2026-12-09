@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/commands",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "run_id",
+    "expected_version",
+    "command"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "command": {
+      "enum": [
+        "play",
+        "pause",
+        "step",
+        "reset",
+        "speed",
+        "checkpoint",
+        "restore",
+        "fork_ab",
+        "switch_run",
+        "add_food_12",
+        "create_project",
+        "open_project"
+      ]
+    },
+    "speed": {
+      "enum": [
+        1,
+        2,
+        4
+      ]
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "target_run_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(?:[^\\u0000-\\u001f]*\\S)?$"
+    },
+    "template": {
+      "const": "village_food"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "speed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "speed"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "speed"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "enum": [
+              "restore",
+              "fork_ab"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "snapshot_id"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "snapshot_id"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "enum": [
+              "switch_run"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_run_id"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "target_run_id"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "create_project"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "name"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "name"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "create_project"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "template"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "template"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "open_project"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "project_id"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "project_id"
+          ]
+        }
+      }
+    }
+  ]
+}
