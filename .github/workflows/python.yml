@@ -1,0 +1,49 @@
+name: Pemeriksaan Python
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[dev]"
+      - run: python -m ruff check . ../scripts
+      - run: python -m ruff format --check . ../scripts
+      - run: python -m pytest -q
+
+  godot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "./backend[dev]"
+      - name: Install Godot Standard 4.5.1
+        shell: bash
+        run: |
+          engine=Godot_v4.5.1-stable_linux.x86_64
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/godot.zip" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/$engine.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/engine"
+          chmod +x "$RUNNER_TEMP/engine/$engine"
+          echo "SKENALOKA_GODOT=$RUNNER_TEMP/engine/$engine" >> "$GITHUB_ENV"
+      - name: Import and smoke village scenes
+        run: |
+          "$SKENALOKA_GODOT" --headless --path apps/desktop --import
+          "$SKENALOKA_GODOT" --headless --path apps/desktop --script res://tests/smoke_main.gd
+          "$SKENALOKA_GODOT" --headless --path apps/desktop --fixed-fps 60 --script res://tests/smoke_village.gd
+      - name: Desktop to loopback integration
+        run: python -m pytest -q backend/tests/test_godot_http.py
