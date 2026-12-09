@@ -1,0 +1,32 @@
+{
+  "id": "dewi",
+  "nama": "Dewi",
+  "peran": "Penjaga gudang",
+  "watak": "Teliti dan berhati-hati",
+  "motivasi": "Dewi lebih percaya pada hitungan yang bisa diperiksa ulang. Ia mengingat gudang menurut urutan tumpukan.",
+  "titik_lemah": "Pencatatan bisa melambat ketika jumlah fisik dan catatannya berbeda.",
+  "pemicu": "Saat hitungan berbeda satu karung, ia menahan entri lalu menghitung lagi dari ujung tumpukan.",
+  "gestur": "Berhenti dengan telapak sejajar. Papan tetap dekat dada saat mata berpindah antara catatan dan karung.",
+  "rutinitas": {
+    "pagi": "Mencocokkan jumlah karung dengan catatan semalam",
+    "siang": "Mencatat persediaan yang masuk",
+    "sore": "Memeriksa tumpukan dan mengunci gudang",
+    "malam": "Membaca ulang catatan hari itu di rumah"
+  },
+  "contoh_ingatan": "Setelah dua tumpukan tertukar, ia mengubah urutan hitung menjadi kiri ke kanan.",
+  "properti": "Papan catat dan pensil",
+  "kontak": "tangan kiri menopang, tangan kanan menulis pendek",
+  "durasi_gerak_detik": 4,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/residents/dewi.glb",
+    "gerak_3d": "../../../apps/desktop/agents/residents/worker.gd"
+  }
+}

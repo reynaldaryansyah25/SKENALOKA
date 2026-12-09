@@ -1,0 +1,32 @@
+{
+  "id": "joko",
+  "nama": "Joko",
+  "peran": "Petani",
+  "watak": "Tekun dan mudah larut dalam pekerjaan",
+  "motivasi": "Joko ingin menuntaskan satu baris tanaman sebelum berpindah. Ia mengingat kondisi petak dari bentuk daunnya.",
+  "titik_lemah": "Kadang terlambat berhenti karena tinggal sedikit lagi.",
+  "pemicu": "Saat dua daun bersebelahan bernoda, ia kembali satu langkah untuk membandingkan keduanya.",
+  "gestur": "Langkah terukur mengikuti baris. Kepala berhenti lebih dahulu saat ia melihat bercak.",
+  "rutinitas": {
+    "pagi": "Menyusuri baris padi dari ujung petak",
+    "siang": "Membandingkan helai daun lalu beristirahat di tepi sawah",
+    "sore": "Menandai petak yang perlu diperiksa lagi",
+    "malam": "Membersihkan alat di teras"
+  },
+  "contoh_ingatan": "Ia mengunjungi kembali baris yang kemarin menunjukkan bercak.",
+  "properti": "Sehelai daun",
+  "kontak": "jari telunjuk dan ibu jari menjepit ringan",
+  "durasi_gerak_detik": 3.8,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/residents/joko.glb",
+    "gerak_3d": "../../../apps/desktop/agents/residents/worker.gd"
+  }
+}
