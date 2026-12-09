@@ -1,0 +1,32 @@
+{
+  "id": "budi",
+  "nama": "Budi",
+  "peran": "Mekanik",
+  "watak": "Praktis dan suka menguji dugaan",
+  "motivasi": "Budi mendengarkan bunyi roda sebelum memilih perkakas. Ia menyukai perbaikan yang hasilnya bisa langsung diuji.",
+  "titik_lemah": "Kadang mengulur waktu karena ingin mencoba satu kemungkinan lagi.",
+  "pemicu": "Jika roda masih seret, ia berhenti mengencangkan mur dan memutar roda untuk mencari sumber gesekan.",
+  "gestur": "Kaki menapak lebar. Bahu kiri menahan beban sementara tangan kanan melakukan dua putaran pendek.",
+  "rutinitas": {
+    "pagi": "Membuka bengkel dan memutar roda untuk diagnosis",
+    "siang": "Menyetel roda di meja kerja",
+    "sore": "Menguji putaran lalu mengembalikan alat",
+    "malam": "Mencatat suku cadang yang perlu dicari"
+  },
+  "contoh_ingatan": "Ia mendahulukan pemeriksaan bantalan jika gejalanya mirip perbaikan sebelumnya.",
+  "properti": "Roda dan kunci pas",
+  "kontak": "tangan penahan stabil selama tangan alat bergerak",
+  "durasi_gerak_detik": 3.6,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/budi/budi.glb",
+    "gerak_3d": "../../../apps/desktop/agents/budi/performer.gd"
+  }
+}

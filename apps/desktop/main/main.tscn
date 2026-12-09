@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://main/village_view.tscn" id="base"]
+[ext_resource type="Script" path="res://integration/live_world.gd" id="live"]
+[ext_resource type="Script" path="res://integration/api_client.gd" id="client"]
+[ext_resource type="PackedScene" path="res://ui/simulation_panel.tscn" id="panel"]
+
+[node name="Main" instance=ExtResource("base")]
+script = ExtResource("live")
+
+[node name="Residents" type="Node3D" parent="."]
+
+[node name="API" type="HTTPRequest" parent="."]
+script = ExtResource("client")
+use_threads = true
+timeout = 2.0
+max_redirects = 0
+body_size_limit = 2097152
+
+[node name="SimulationPanel" parent="HUD" instance=ExtResource("panel")]

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/state, command receipt or error",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/state"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "version",
+        "playing",
+        "speed",
+        "world",
+        "latest",
+        "events",
+        "gap",
+        "mode",
+        "catalog",
+        "audit_tail",
+        "storage_error"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "$ref": "#/$defs/count"
+        },
+        "playing": {
+          "type": "boolean"
+        },
+        "speed": {
+          "enum": [
+            1,
+            2,
+            4
+          ]
+        },
+        "world": {
+          "allOf": [
+            {
+              "$ref": "world_state.schema.json"
+            }
+          ],
+          "required": [
+            "elapsed_minutes",
+            "event_sequence"
+          ],
+          "properties": {
+            "agents": {
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "required": [
+                  "position",
+                  "energy",
+                  "current_action",
+                  "current_goal",
+                  "destination_id",
+                  "memory"
+                ]
+              }
+            },
+            "facilities": {
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "required": [
+                  "credits"
+                ]
+              }
+            }
+          }
+        },
+        "latest": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "events.schema.json"
+          }
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 96,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "gap": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "replay"
+          ]
+        },
+        "catalog": {
+          "$ref": "persistence.schema.json#/$defs/catalog"
+        },
+        "audit_tail": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "persistence.schema.json#/$defs/auditSummary"
+          }
+        },
+        "storage_error": {
+          "type": "string"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "sequence",
+        "tick",
+        "agent_id",
+        "action",
+        "accepted",
+        "reason",
+        "location_id"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "location_id": {
+          "type": "string"
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "request_id",
+        "run_id",
+        "version"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/$defs/count"
+        },
+        "details": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 0
+            },
+            {
+              "type": "object",
+              "required": [
+                "A",
+                "B"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "A": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "B": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "Restore"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Restore": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "snapshot_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "snapshot_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "project_id"
+              ],
+              "properties": {
+                "project_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "error"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

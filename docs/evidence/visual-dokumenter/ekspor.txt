@@ -1,0 +1,13 @@
+SQLite: C:\Users\User\AppData\Local\Temp\Skenaloka QA zohuo5im\data pengguna\demo.sqlite3
+API: http://127.0.0.1:61588
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+Pembukaan 1: integrity_check=ok, heads={'Desa Lembah': 4, 'A': 16, 'B': 16}
+SQLite: C:\Users\User\AppData\Local\Temp\Skenaloka QA zohuo5im\data pengguna\demo.sqlite3
+API: http://127.0.0.1:61629
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+Pembukaan 2: integrity_check=ok, heads={'Desa Lembah': 4, 'A': 16, 'B': 16}
+SQLite: :memory:
+API: http://127.0.0.1:61645
+OK: tur Warung Sari dan mode Potret pada tick 2.
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+OK: ZIP diekstrak dan dijalankan dua kali, Python -I -S.

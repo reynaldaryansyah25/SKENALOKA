@@ -1,0 +1,32 @@
+{
+  "id": "wati",
+  "nama": "Wati",
+  "peran": "Pedagang",
+  "watak": "Ramah dan cepat membaca kebutuhan",
+  "motivasi": "Wati ingat barang yang ditanyakan orang. Ia mengubah susunan rak agar pelanggan langganan bisa mengambil belanjaannya dengan mudah.",
+  "titik_lemah": "Permintaan yang baru terdengar bisa membuatnya terlalu cepat menambah stok.",
+  "pemicu": "Saat dua pembeli bertanya barang yang sama, ia menarik satu kemasan ke bagian depan meja.",
+  "gestur": "Bahu dan mata beralih ke pelanggan sebelum kaki berputar. Kemasan dibawa dekat badan.",
+  "rutinitas": {
+    "pagi": "Membuka daun warung dan menata rak",
+    "siang": "Melayani pembeli lalu mengisi kembali meja",
+    "sore": "Menghitung sisa kemasan bersama pelanggan terakhir",
+    "malam": "Menutup daun warung dan merapikan uang kecil"
+  },
+  "contoh_ingatan": "Jika barang di rak tinggi lambat terjual, esoknya ia mencoba menaruh satu kemasan dekat meja.",
+  "properti": "Kemasan warung",
+  "kontak": "tangan kanan menjangkau rak, tangan kiri menerima",
+  "durasi_gerak_detik": 3.2,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/residents/wati.glb",
+    "gerak_3d": "../../../apps/desktop/agents/residents/worker.gd"
+  }
+}

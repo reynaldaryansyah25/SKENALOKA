@@ -1,0 +1,32 @@
+{
+  "id": "sari",
+  "nama": "Sari",
+  "peran": "Petani",
+  "watak": "Antisipatif dan penyayang",
+  "motivasi": "Sari ingin panen cukup sampai musim berikutnya. Saat orang lain bergegas, ia menyisihkan satu ikat bibit terbaik terlebih dahulu.",
+  "titik_lemah": "Menunda berangkat jika bekal atau bibit terasa kurang.",
+  "pemicu": "Jika pematang mulai kering, ia memeriksa aliran air sebelum mencabut bibit lagi.",
+  "gestur": "Langkah pendek di pematang. Ujung kaki mencari tanah padat sebelum berat badan berpindah.",
+  "rutinitas": {
+    "pagi": "Memilah bibit di tepi petak",
+    "siang": "Memeriksa air dan berteduh saat makan",
+    "sore": "Mengikat sisa bibit untuk esok",
+    "malam": "Menyiapkan bekal di rumah"
+  },
+  "contoh_ingatan": "Satu ikat yang pernah layu membuatnya memeriksa akar sebelum mengangkat rumpun berikutnya.",
+  "properti": "Daun dan akar padi",
+  "kontak": "genggaman longgar di sekitar akar",
+  "durasi_gerak_detik": 4.2,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/residents/sari.glb",
+    "gerak_3d": "../../../apps/desktop/agents/residents/worker.gd"
+  }
+}

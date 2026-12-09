@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Graf 11 simpul / 10 ruas. Tujuan saat idle: [&"ladang", &"bengkel", &"gudang", &"kios"]. Rentang ayun kaki: 1.05 rad.
+OK: jelajah, collision, follow, animasi, dan rute desa.
+
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+OK: scene utama 3D, kamera aktif, dan 1612 mesh termuat.

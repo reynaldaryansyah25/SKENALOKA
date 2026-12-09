@@ -1,0 +1,10 @@
+Skenaloka-Desa-Lembah-win64.zip
+438786275 byte
+SHA-256 2bf316a86ecbe8ceea26772346565b3e3e68ccfbfb1f5f0709ebfc4d32af0de2
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+Pembukaan 1: integrity_check=ok, heads={'Desa Lembah': 4, 'A': 16, 'B': 16}
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+Pembukaan 2: integrity_check=ok, heads={'Desa Lembah': 4, 'A': 16, 'B': 16}
+OK: tur Warung Sari dan mode Potret pada tick 2.
+OK: kandidat desktop membuka Studio, enam warga, dan Analytics.
+OK: ZIP diekstrak dan dijalankan dua kali, Python -I -S.

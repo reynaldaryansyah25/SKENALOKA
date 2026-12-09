@@ -1,0 +1,131 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="res://ui/simulation_analytics/analytics.gd" id="dash"]
+[ext_resource type="Script" path="res://integration/dashboard_api.gd" id="api"]
+[ext_resource type="Script" path="res://ui/components/metric_chart.gd" id="chart"]
+
+[node name="Analytics" type="VBoxContainer"]
+script = ExtResource("dash")
+theme_override_constants/separation = 10
+
+[node name="API" type="Node" parent="."]
+script = ExtResource("api")
+
+[node name="Heading" type="HBoxContainer" parent="."]
+
+[node name="Title" type="Label" parent="Heading"]
+text = "Simulation Analytics"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+
+[node name="Runs" type="OptionButton" parent="Heading"]
+
+[node name="Refresh" type="Button" parent="Heading"]
+text = "Segarkan"
+
+[node name="Status" type="Label" parent="."]
+theme_type_variation = &"SecondaryText"
+autowrap_mode = 3
+
+[node name="Tabs" type="TabContainer" parent="."]
+size_flags_vertical = 3
+
+[node name="Ringkasan" type="VBoxContainer" parent="Tabs"]
+
+[node name="Metrics" type="HBoxContainer" parent="Tabs/Ringkasan"]
+
+[node name="Stats" type="Label" parent="Tabs/Ringkasan"]
+autowrap_mode = 3
+
+[node name="Stock" type="Control" parent="Tabs/Ringkasan"]
+script = ExtResource("chart")
+size_flags_vertical = 3
+custom_minimum_size = Vector2(280, 180)
+
+[node name="Aktivitas" type="VBoxContainer" parent="Tabs"]
+
+[node name="Filters" type="HBoxContainer" parent="Tabs/Aktivitas"]
+
+[node name="Agents" type="OptionButton" parent="Tabs/Aktivitas/Filters"]
+size_flags_horizontal = 3
+
+[node name="Older" type="Button" parent="Tabs/Aktivitas/Filters"]
+text = "Lebih lama"
+
+[node name="Latest" type="Button" parent="Tabs/Aktivitas/Filters"]
+text = "Terbaru"
+
+[node name="Replay" type="Button" parent="Tabs/Aktivitas/Filters"]
+text = "Lihat di dunia 3D"
+
+[node name="Identity" type="Label" parent="Tabs/Aktivitas"]
+autowrap_mode = 3
+
+[node name="Split" type="HSplitContainer" parent="Tabs/Aktivitas"]
+size_flags_vertical = 3
+split_offset = 470
+
+[node name="Events" type="ItemList" parent="Tabs/Aktivitas/Split"]
+custom_minimum_size = Vector2(300,120)
+size_flags_horizontal = 3
+
+[node name="Detail" type="RichTextLabel" parent="Tabs/Aktivitas/Split"]
+size_flags_horizontal = 3
+selection_enabled = true
+
+[node name="Eksperimen" type="VBoxContainer" parent="Tabs"]
+
+[node name="Selectors" type="HBoxContainer" parent="Tabs/Eksperimen"]
+theme_override_constants/separation = 12
+
+[node name="ALabel" type="Label" parent="Tabs/Eksperimen/Selectors"]
+text = "Baseline A"
+
+[node name="A" type="OptionButton" parent="Tabs/Eksperimen/Selectors"]
+size_flags_horizontal = 3
+
+[node name="BLabel" type="Label" parent="Tabs/Eksperimen/Selectors"]
+text = "Intervensi B"
+
+[node name="B" type="OptionButton" parent="Tabs/Eksperimen/Selectors"]
+size_flags_horizontal = 3
+
+[node name="Identity" type="Label" parent="Tabs/Eksperimen"]
+theme_type_variation = &"SecondaryText"
+autowrap_mode = 3
+
+[node name="Values" type="Label" parent="Tabs/Eksperimen"]
+autowrap_mode = 3
+
+[node name="Indicators" type="HBoxContainer" parent="Tabs/Eksperimen"]
+[node name="ChartHeader" type="HBoxContainer" parent="Tabs/Eksperimen"]
+[node name="Title" type="Label" parent="Tabs/Eksperimen/ChartHeader"]
+text = "Perbandingan hasil"
+theme_type_variation = &"SectionTitle"
+size_flags_horizontal = 3
+[node name="MetricLabel" type="Label" parent="Tabs/Eksperimen/ChartHeader"]
+text = "Nilai akhir"
+theme_type_variation = &"SecondaryText"
+[node name="Measure" type="OptionButton" parent="Tabs/Eksperimen/ChartHeader"]
+custom_minimum_size = Vector2(184,0)
+
+[node name="Plots" type="HBoxContainer" parent="Tabs/Eksperimen"]
+size_flags_vertical = 3
+[node name="Trend" type="Control" parent="Tabs/Eksperimen/Plots"]
+script = ExtResource("chart")
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.55
+custom_minimum_size = Vector2(280,170)
+[node name="Bars" type="Control" parent="Tabs/Eksperimen/Plots"]
+size_flags_horizontal = 3
+script = ExtResource("chart")
+size_flags_vertical = 3
+custom_minimum_size = Vector2(280,150)
+
+[node name="Finding" type="Label" parent="Tabs/Eksperimen"]
+theme_override_colors/font_color = Color(0.93,0.83,0.65,1)
+autowrap_mode = 3
+[node name="Arsip" type="VBoxContainer" parent="Tabs"]
+
+[node name="History" type="RichTextLabel" parent="Tabs/Arsip"]
+size_flags_vertical = 3
+selection_enabled = true

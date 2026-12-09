@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skenaloka world_state v1",
+  "type": "object",
+  "required": ["schema_version", "scenario_id", "village_name", "run_id", "seed", "tick", "agents", "facilities"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "scenario_id": { "$ref": "#/$defs/text" },
+    "village_name": { "$ref": "#/$defs/text" },
+    "run_id": { "$ref": "#/$defs/text" },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "tick": { "$ref": "#/$defs/count" },
+    "event_sequence": { "$ref": "#/$defs/count" },
+    "elapsed_minutes": { "$ref": "#/$defs/count" },
+    "agents": { "type": "array", "items": { "$ref": "#/$defs/agent" } },
+    "facilities": { "type": "array", "items": { "$ref": "#/$defs/facility" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "count": { "type": "integer", "minimum": 0 },
+    "position": {
+      "type": "object", "required": ["x", "y", "z"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "proposal": {
+      "type": "object", "required": ["kind", "target_id"],
+      "properties": { "kind": { "$ref": "#/$defs/text" }, "target_id": { "type": ["string", "null"] } }
+    },
+    "result": {
+      "type": "object", "required": ["tick", "proposal", "accepted", "reason"],
+      "properties": {
+        "tick": { "$ref": "#/$defs/count" }, "proposal": { "$ref": "#/$defs/proposal" },
+        "accepted": { "type": "boolean" }, "reason": { "$ref": "#/$defs/text" }
+      }
+    },
+    "memory": {
+      "type": "object", "required": ["sightings", "last_result"],
+      "properties": {
+        "sightings": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["location_id", "tick", "food_stock"],
+            "properties": {
+              "location_id": { "$ref": "#/$defs/text" }, "tick": { "$ref": "#/$defs/count" },
+              "food_stock": { "$ref": "#/$defs/count" }
+            }
+          }
+        },
+        "last_result": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/result" }] }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": ["agent_id", "name", "role", "location_id", "hunger", "food_inventory", "credits"],
+      "properties": {
+        "agent_id": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "role": { "$ref": "#/$defs/text" },
+        "location_id": { "$ref": "#/$defs/text" },
+        "hunger": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "energy": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "position": { "$ref": "#/$defs/position" },
+        "current_goal": { "$ref": "#/$defs/text" },
+        "destination_id": { "type": ["string", "null"] },
+        "current_action": { "$ref": "#/$defs/text" },
+        "memory": { "$ref": "#/$defs/memory" },
+        "food_inventory": { "$ref": "#/$defs/count" },
+        "credits": { "$ref": "#/$defs/count" }
+      }
+    },
+    "facility": {
+      "type": "object",
+      "required": ["facility_id", "food_stock"],
+      "properties": {
+        "facility_id": { "$ref": "#/$defs/text" },
+        "food_stock": { "$ref": "#/$defs/count" },
+        "credits": { "$ref": "#/$defs/count" }
+      }
+    }
+  }
+}

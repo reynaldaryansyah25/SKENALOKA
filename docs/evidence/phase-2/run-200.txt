@@ -1,0 +1,8 @@
+Desa Lembah | run=desa-demo seed=42 tick=200 menit=1000 keputusan=1200
+Warga	Nama	move	eat	collect_food	work	buy_food	wait	rejected
+warga-01	Sari	0	13	14	113	0	60	0
+warga-02	Joko	0	13	14	113	0	60	0
+warga-03	Wati	29	15	12	86	4	54	0
+warga-04	Budi	40	15	15	77	0	53	0
+warga-05	Dewi	29	15	16	87	0	53	0
+warga-06	Agus	24	14	13	93	0	56	0

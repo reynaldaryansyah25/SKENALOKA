@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://main/desktop.gd" id="shell"]
+[ext_resource type="PackedScene" path="res://ui/project_studio/studio.tscn" id="studio"]
+[ext_resource type="PackedScene" path="res://ui/simulation_analytics/analytics.tscn" id="analytics"]
+[ext_resource type="Theme" path="res://ui/components/desktop_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://ui/components/lambang.svg" id="emblem"]
+[node name="Desktop" type="Node"]
+script = ExtResource("shell")
+[node name="Pages" type="CanvasLayer" parent="."]
+layer = 4
+[node name="Paper" type="ColorRect" parent="Pages"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.040,0.127,0.110,1)
+[node name="Rail" type="PanelContainer" parent="Pages/Paper"]
+theme = ExtResource("theme")
+anchor_bottom = 1.0
+offset_right = 201.0
+[node name="Menu" type="VBoxContainer" parent="Pages/Paper/Rail"]
+theme_override_constants/separation = 12
+[node name="Masthead" type="HBoxContainer" parent="Pages/Paper/Rail/Menu"]
+custom_minimum_size = Vector2(0,58)
+theme_override_constants/separation = 7
+[node name="Mark" type="TextureRect" parent="Pages/Paper/Rail/Menu/Masthead"]
+texture = ExtResource("emblem")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(29,34)
+[node name="Brand" type="Label" parent="Pages/Paper/Rail/Menu/Masthead"]
+text = "Skenaloka
+Genesis 3D"
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.92,0.80,0.57,1)
+[node name="Top" type="HSeparator" parent="Pages/Paper/Rail/Menu"]
+[node name="Studio" type="Button" parent="Pages/Paper/Rail/Menu"]
+text = "Project Studio"
+theme_type_variation = &"NavSelected"
+[node name="Analytics" type="Button" parent="Pages/Paper/Rail/Menu"]
+text = "Simulation Analytics"
+[node name="World" type="Button" parent="Pages/Paper/Rail/Menu"]
+text = "Dunia 3D"
+[node name="Line" type="HSeparator" parent="Pages/Paper/Rail/Menu"]
+[node name="Archive" type="Button" parent="Pages/Paper/Rail/Menu"]
+text = "Arsip run"
+[node name="Bottom" type="Control" parent="Pages/Paper/Rail/Menu"]
+size_flags_vertical = 3
+[node name="Project" type="Label" parent="Pages/Paper/Rail/Menu"]
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.75,0.81,0.71,1)
+[node name="Margin" type="MarginContainer" parent="Pages/Paper"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+offset_left = 223.0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+[node name="Layout" type="VBoxContainer" parent="Pages/Paper/Margin"]
+theme_override_constants/separation = 16
+[node name="Studio" parent="Pages/Paper/Margin/Layout" instance=ExtResource("studio")]
+size_flags_vertical = 3
+[node name="Analytics" parent="Pages/Paper/Margin/Layout" instance=ExtResource("analytics")]
+size_flags_vertical = 3
+visible = false

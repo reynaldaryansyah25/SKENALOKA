@@ -1,0 +1,258 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Shader" path="res://world/village/ground.gdshader" id="soil"]
+[ext_resource type="Script" path="res://world/village/roads.gd" id="roads"]
+[ext_resource type="Script" path="res://world/village/building.gd" id="building"]
+[ext_resource type="Script" path="res://world/village/landscape.gd" id="landscape"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/brown_mud_diffuse.jpg" id="dirt"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/aerial_grass_rock_diffuse.jpg" id="sod"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/brown_mud_nor_gl.jpg" id="dirt_normal"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/aerial_grass_rock_nor_gl.jpg" id="sod_normal"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/brown_mud_rough.jpg" id="dirt_rough"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/aerial_grass_rock_rough.jpg" id="sod_rough"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/kerikil-jalan.webp" id="gravel"]
+
+[sub_resource type="ShaderMaterial" id="GroundSurface"]
+resource_local_to_scene = true
+shader = ExtResource("soil")
+shader_parameter/sod_rough = ExtResource("sod_rough")
+shader_parameter/dirt_rough = ExtResource("dirt_rough")
+shader_parameter/sod_normal = ExtResource("sod_normal")
+shader_parameter/dirt_normal = ExtResource("dirt_normal")
+shader_parameter/gravel = ExtResource("gravel")
+shader_parameter/sod = ExtResource("sod")
+shader_parameter/dirt = ExtResource("dirt")
+
+[sub_resource type="PlaneMesh" id="Meadow"]
+size = Vector2(290, 290)
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(53, 0.5, 53)
+
+[sub_resource type="BoxShape3D" id="Limit"]
+size = Vector3(54, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="SideLimit"]
+size = Vector3(0.4, 4, 54)
+
+[node name="Village" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Meadow")
+material_override = SubResource("GroundSurface")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("Floor")
+
+[node name="North" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 2, -26)
+shape = SubResource("Limit")
+
+[node name="South" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 2, 26)
+shape = SubResource("Limit")
+
+[node name="East" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(26, 2, 0)
+shape = SubResource("SideLimit")
+
+[node name="West" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(-26, 2, 0)
+shape = SubResource("SideLimit")
+
+[node name="Roads" type="Node3D" parent="."]
+script = ExtResource("roads")
+
+[node name="gerbang" type="Marker3D" parent="Roads"]
+position = Vector3(0, 0, 24)
+
+[node name="selatan" type="Marker3D" parent="Roads"]
+position = Vector3(0, 0, 9)
+
+[node name="simpang" type="Marker3D" parent="Roads"]
+position = Vector3(0, 0, 0)
+
+[node name="utara" type="Marker3D" parent="Roads"]
+position = Vector3(0, 0, -11)
+
+[node name="ujung" type="Marker3D" parent="Roads"]
+position = Vector3(0, 0, -24)
+
+[node name="barat" type="Marker3D" parent="Roads"]
+position = Vector3(-10, 0, 0)
+
+[node name="timur" type="Marker3D" parent="Roads"]
+position = Vector3(11, 0, 0)
+
+[node name="kios" type="Marker3D" parent="Roads"]
+position = Vector3(4.6, 0, 9)
+
+[node name="ladang" type="Marker3D" parent="Roads"]
+position = Vector3(-10, 0, 4.6)
+
+[node name="gudang" type="Marker3D" parent="Roads"]
+position = Vector3(11, 0, -4.6)
+
+[node name="bengkel" type="Marker3D" parent="Roads"]
+position = Vector3(-4.6, 0, -11)
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Kios" type="StaticBody3D" parent="Buildings"]
+position = Vector3(8.65, 0, 9)
+rotation = Vector3(0, -1.570796, 0)
+script = ExtResource("building")
+kind = 1
+plaster = Color(0.7922, 0.7333, 0.5686, 1)
+roof_color = Color(0.6667, 0.3333, 0.2275, 1)
+
+[node name="Gudang" type="StaticBody3D" parent="Buildings"]
+position = Vector3(11, 0, -8.7)
+rotation = Vector3(0, 0.0, 0)
+script = ExtResource("building")
+kind = 2
+plaster = Color(0.8275, 0.7216, 0.5569, 1)
+roof_color = Color(0.5529, 0.3412, 0.2431, 1)
+
+[node name="Bengkel" type="StaticBody3D" parent="Buildings"]
+position = Vector3(-8.65, 0, -11)
+rotation = Vector3(0, 1.570796, 0)
+script = ExtResource("building")
+kind = 3
+plaster = Color(0.6275, 0.6745, 0.6275, 1)
+roof_color = Color(0.4196, 0.4863, 0.4863, 1)
+
+[node name="RumahTeras" type="StaticBody3D" parent="Buildings"]
+position = Vector3(-12, 0, -5)
+rotation = Vector3(0, 0.20944, 0)
+script = ExtResource("building")
+plan = Vector2(5.9, 4.15)
+roof_rise = 1.62
+hipped_roof = true
+facade = 0
+entrance_x = -0.38
+porch_fraction = 0.92
+kind = 0
+plaster = Color(0.8745, 0.7412, 0.5725, 1)
+roof_color = Color(0.6353, 0.3294, 0.2196, 1)
+
+[node name="RumahHijau" type="StaticBody3D" parent="Buildings"]
+position = Vector3(8, 0, -18)
+rotation = Vector3(0, -1.047198, 0)
+script = ExtResource("building")
+plan = Vector2(4.95, 3.8)
+roof_rise = 1.35
+hipped_roof = false
+facade = 3
+entrance_x = 0.76
+porch_fraction = 0.68
+kind = 0
+plaster = Color(0.6157, 0.6980, 0.6275, 1)
+roof_color = Color(0.6784, 0.3765, 0.2549, 1)
+
+[node name="RumahTimur" type="StaticBody3D" parent="Buildings"]
+position = Vector3(16, 0, 6)
+rotation = Vector3(0, -2.530727, 0)
+script = ExtResource("building")
+plan = Vector2(6.3, 4.42)
+roof_rise = 1.53
+hipped_roof = true
+facade = 2
+entrance_x = -0.89
+porch_fraction = 0.78
+kind = 0
+plaster = Color(0.7961, 0.7373, 0.6431, 1)
+roof_color = Color(0.6471, 0.3608, 0.2667, 1)
+
+[node name="RumahUjung" type="StaticBody3D" parent="Buildings"]
+position = Vector3(-6, 0, -22)
+rotation = Vector3(0, 0.314159, 0)
+script = ExtResource("building")
+plan = Vector2(4.65, 3.55)
+roof_rise = 1.7
+hipped_roof = false
+facade = 1
+entrance_x = -0.63
+porch_fraction = 0.66
+kind = 0
+plaster = Color(0.8745, 0.7882, 0.6667, 1)
+roof_color = Color(0.5569, 0.3451, 0.2549, 1)
+
+[node name="RumahGerbang" type="StaticBody3D" parent="Buildings"]
+position = Vector3(10, 0, 21)
+rotation = Vector3(0, -2.007129, 0)
+script = ExtResource("building")
+plan = Vector2(5.84, 4.08)
+roof_rise = 1.72
+hipped_roof = true
+facade = 3
+entrance_x = 0.67
+porch_fraction = 0.94
+kind = 0
+plaster = Color(0.8745, 0.7804, 0.6196, 1)
+roof_color = Color(0.6275, 0.3333, 0.2275, 1)
+
+[node name="RumahPematang" type="StaticBody3D" parent="Buildings"]
+position = Vector3(-8.80,0,16.00)
+rotation = Vector3(0,1.09,0)
+script = ExtResource("building")
+plan = Vector2(5.12, 3.75)
+roof_rise = 1.18
+hipped_roof = false
+facade = 2
+entrance_x = 0.7
+porch_fraction = 0.66
+plaster = Color(0.86,0.80,0.69,1)
+roof_color = Color(0.57,0.32,0.23,1)
+
+[node name="RumahPepaya" type="StaticBody3D" parent="Buildings"]
+position = Vector3(4.5,0,-29)
+rotation = Vector3(0,-0.97,0)
+script = ExtResource("building")
+plan = Vector2(5.94, 4.03)
+roof_rise = 1.3
+hipped_roof = true
+facade = 1
+entrance_x = 0.37
+porch_fraction = 0.82
+plaster = Color(0.81,0.74,0.63,1)
+roof_color = Color(0.56,0.34,0.24,1)
+
+[node name="RumahSawah" type="StaticBody3D" parent="Buildings"]
+position = Vector3(-5.4,0,-34)
+rotation = Vector3(0,1.21,0)
+script = ExtResource("building")
+plan = Vector2(4.57, 3.54)
+roof_rise = 1.43
+hipped_roof = false
+facade = 1
+entrance_x = -0.77
+porch_fraction = 0.61
+plaster = Color(0.72,0.77,0.67,1)
+roof_color = Color(0.56,0.34,0.24,1)
+
+[node name="RumahMangga" type="StaticBody3D" parent="Buildings"]
+position = Vector3(5.1,0,-39)
+rotation = Vector3(0,-1.19,0)
+script = ExtResource("building")
+plan = Vector2(6.05, 4.26)
+roof_rise = 1.58
+hipped_roof = true
+facade = 0
+entrance_x = -0.53
+porch_fraction = 0.72
+plaster = Color(0.77,0.69,0.58,1)
+roof_color = Color(0.56,0.34,0.24,1)
+
+[node name="Landscape" type="Node3D" parent="."]
+script = ExtResource("landscape")

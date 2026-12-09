@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[ext_resource type="Texture2D" path="res://world/village/materials/brown_mud_diffuse.jpg" id="soil"]
+[resource]
+albedo_color = Color(0.45,0.47,0.32,1)
+albedo_texture = ExtResource("soil")
+uv1_triplanar = true
+uv1_scale = Vector3(1.2,1.2,1.2)
+roughness = 0.9

@@ -1,0 +1,405 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://agents/villager/villager.gd" id="view"]
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.6471, 0.4314, 0.2863, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="shirt"]
+albedo_color = Color(0.2824, 0.5176, 0.4941, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="cloth"]
+albedo_color = Color(0.2118, 0.2824, 0.3490, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="shoes"]
+albedo_color = Color(0.3490, 0.2824, 0.2078, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="straw"]
+albedo_color = Color(0.7216, 0.6039, 0.3882, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="band"]
+albedo_color = Color(0.4667, 0.3922, 0.2706, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="hair"]
+albedo_color = Color(0.2196, 0.2078, 0.1725, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="collar"]
+albedo_color = Color(0.8902, 0.7882, 0.6392, 1)
+roughness = 0.94
+
+[sub_resource type="CylinderMesh" id="Torso"]
+material = SubResource("shirt")
+top_radius = 0.215
+bottom_radius = 0.174
+height = 0.44
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="Hips"]
+material = SubResource("cloth")
+radius = 0.18
+height = 0.26
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Head"]
+material = SubResource("skin")
+radius = 0.142
+height = 0.305
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Hair"]
+material = SubResource("hair")
+radius = 0.147
+height = 0.19
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Neck"]
+material = SubResource("skin")
+top_radius = 0.071
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Collar"]
+material = SubResource("collar")
+top_radius = 0.105
+bottom_radius = 0.12
+height = 0.055
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Hat"]
+material = SubResource("straw")
+top_radius = 0.026
+bottom_radius = 0.295
+height = 0.157
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="HatEdge"]
+material = SubResource("band")
+top_radius = 0.295
+bottom_radius = 0.285
+height = 0.015
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Sleeve"]
+material = SubResource("shirt")
+top_radius = 0.083
+bottom_radius = 0.072
+height = 0.205
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Forearm"]
+material = SubResource("skin")
+top_radius = 0.052
+bottom_radius = 0.042
+height = 0.222
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="Hand"]
+material = SubResource("skin")
+radius = 0.053
+height = 0.104
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Thigh"]
+material = SubResource("cloth")
+top_radius = 0.088
+bottom_radius = 0.072
+height = 0.37
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Calf"]
+material = SubResource("cloth")
+top_radius = 0.073
+bottom_radius = 0.054
+height = 0.34
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="Foot"]
+material = SubResource("shoes")
+radius = 0.084
+height = 0.112
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Nose"]
+material = SubResource("skin")
+radius = 0.034
+height = 0.06
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Animation" id="walk"]
+resource_name = "walk"
+length = 0.94
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig/LeftLeg:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0.54, 0, -0.54, 0, 0.54]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig/RightLeg:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [-0.54, 0, 0.54, 0, -0.54]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Rig/LeftLeg/Knee:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [-0.12, -0.06, -0.2, -0.73, -0.12]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Rig/RightLeg/Knee:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [-0.2, -0.73, -0.12, -0.06, -0.2]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Rig/LeftArm:rotation:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [-0.37, 0, 0.37, 0, -0.37]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Rig/RightArm:rotation:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0.37, 0, -0.37, 0, 0.37]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Rig:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {"times": PackedFloat32Array(0.0, 0.235, 0.47, 0.705, 0.94), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0, 0.025, 0, 0.025, 0]}
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig/LeftLeg:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig/RightLeg:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Rig/LeftLeg/Knee:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Rig/RightLeg/Knee:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Rig/LeftArm:rotation:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Rig/RightArm:rotation:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Rig:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {"times": PackedFloat32Array(0.0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0, 0.009, 0]}
+
+[sub_resource type="Animation" id="RESET"]
+resource_name = "RESET"
+length = 0.1
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig/LeftLeg:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig/RightLeg:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Rig/LeftLeg/Knee:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Rig/RightLeg/Knee:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Rig/LeftArm:rotation:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Rig/RightArm:rotation:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Rig:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+
+[sub_resource type="Animation" id="activity"]
+resource_name = "activity"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig/RightArm:rotation:x")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.5, 1), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.35, 1.05, 0.35]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig/LeftArm:rotation:x")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.5, 1), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.55, 0.2, 0.55]}
+
+[sub_resource type="AnimationLibrary" id="Motion"]
+_data = {&"RESET": SubResource("RESET"), &"idle": SubResource("idle"), &"walk": SubResource("walk"), &"activity": SubResource("activity")}
+
+[node name="Villager" type="Node3D"]
+script = ExtResource("view")
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="Shirt" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.115, 0)
+mesh = SubResource("Torso")
+scale = Vector3(1, 1, 0.75)
+
+[node name="Waist" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 0.887, 0)
+mesh = SubResource("Hips")
+scale = Vector3(1, 1, 0.76)
+
+[node name="Neck" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.385, 0)
+mesh = SubResource("Neck")
+
+[node name="Collar" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.338, 0)
+mesh = SubResource("Collar")
+
+[node name="Head" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.532, 0)
+mesh = SubResource("Head")
+scale = Vector3(0.92, 1, 0.97)
+
+[node name="Nose" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.525, -0.129)
+mesh = SubResource("Nose")
+
+[node name="Hair" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.606, 0.012)
+mesh = SubResource("Hair")
+
+[node name="Caping" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.723, 0)
+mesh = SubResource("Hat")
+
+[node name="Brim" type="MeshInstance3D" parent="Rig"]
+position = Vector3(0, 1.643, 0)
+mesh = SubResource("HatEdge")
+
+[node name="LeftArm" type="Node3D" parent="Rig"]
+position = Vector3(-0.202, 1.275, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Rig/LeftArm"]
+position = Vector3(-0.014, -0.079, 0)
+mesh = SubResource("Sleeve")
+
+[node name="Forearm" type="MeshInstance3D" parent="Rig/LeftArm"]
+position = Vector3(-0.027, -0.268, -0.014)
+mesh = SubResource("Forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="Rig/LeftArm"]
+position = Vector3(-0.027, -0.391, -0.021)
+mesh = SubResource("Hand")
+
+[node name="LeftLeg" type="Node3D" parent="Rig"]
+position = Vector3(-0.1, 0.816, 0)
+
+[node name="Trouser" type="MeshInstance3D" parent="Rig/LeftLeg"]
+position = Vector3(0, -0.171, 0)
+mesh = SubResource("Thigh")
+
+[node name="Knee" type="Node3D" parent="Rig/LeftLeg"]
+position = Vector3(0, -0.35, 0)
+
+[node name="Calf" type="MeshInstance3D" parent="Rig/LeftLeg/Knee"]
+position = Vector3(0, -0.166, 0)
+mesh = SubResource("Calf")
+
+[node name="Shoe" type="MeshInstance3D" parent="Rig/LeftLeg/Knee"]
+position = Vector3(0, -0.386, -0.034)
+mesh = SubResource("Foot")
+scale = Vector3(0.85, 1, 1.62)
+
+[node name="Sole" type="Marker3D" parent="Rig/LeftLeg/Knee"]
+position = Vector3(0, -0.442, -0.034)
+
+[node name="RightArm" type="Node3D" parent="Rig"]
+position = Vector3(0.202, 1.275, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Rig/RightArm"]
+position = Vector3(0.014, -0.079, 0)
+mesh = SubResource("Sleeve")
+
+[node name="Forearm" type="MeshInstance3D" parent="Rig/RightArm"]
+position = Vector3(0.027, -0.268, -0.014)
+mesh = SubResource("Forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="Rig/RightArm"]
+position = Vector3(0.027, -0.391, -0.021)
+mesh = SubResource("Hand")
+
+[node name="RightLeg" type="Node3D" parent="Rig"]
+position = Vector3(0.1, 0.816, 0)
+
+[node name="Trouser" type="MeshInstance3D" parent="Rig/RightLeg"]
+position = Vector3(0, -0.171, 0)
+mesh = SubResource("Thigh")
+
+[node name="Knee" type="Node3D" parent="Rig/RightLeg"]
+position = Vector3(0, -0.35, 0)
+
+[node name="Calf" type="MeshInstance3D" parent="Rig/RightLeg/Knee"]
+position = Vector3(0, -0.166, 0)
+mesh = SubResource("Calf")
+
+[node name="Shoe" type="MeshInstance3D" parent="Rig/RightLeg/Knee"]
+position = Vector3(0, -0.386, -0.034)
+mesh = SubResource("Foot")
+scale = Vector3(0.85, 1, 1.62)
+
+[node name="Sole" type="Marker3D" parent="Rig/RightLeg/Knee"]
+position = Vector3(0, -0.442, -0.034)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Motion")}
+autoplay = "idle"

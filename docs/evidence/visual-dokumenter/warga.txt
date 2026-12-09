@@ -1,0 +1,62 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: D:\PROYEK ML DAN AI\SKENALOKA\backend
+configfile: pyproject.toml
+collected 8 items / 7 deselected / 1 selected
+
+backend\tests\test_godot_http.py Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+OpenGL API 3.3.0 NVIDIA 610.91 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+
+
+Six visible from (0.0, 24.0, 12.0)
+
+VIEW six (1280, 720) frames=144 fps=47.9280759340483 mean_ms=20.8645972222222
+
+VIEW pagi (1280, 720) frames=135 fps=44.8976035322109 mean_ms=22.2729037037037
+
+VIEW malam (1280, 720) frames=132 fps=43.7672457869052 mean_ms=22.8481363636364
+
+CONTACT sari work hands_m=(0.0, 0.0) feet_m=(0.00273, 0.00273)
+
+SHOE sari heel_toe_mm=2.75401375256479
+
+CONTACT joko work hands_m=(0.0, 0.0) feet_m=(0.00291, 0.00291)
+
+SHOE joko heel_toe_mm=2.93556810356677
+
+CONTACT wati buy_food hands_m=(0.0, 0.000001) feet_m=(0.00276, 0.00276)
+
+SHOE wati heel_toe_mm=2.7842225972563
+
+BUDI middle distal clearance_mm=(1.370233, 3.000633)
+
+SHOE budi heel_toe_mm=3.0263289809227
+
+CONTACT dewi work hands_m=(0.0, 0.000001) feet_m=(0.00282, 0.00282)
+
+SHOE dewi heel_toe_mm=2.84474925138056
+
+CONTACT agus work hands_m=(0.000001, 0.000001) feet_m=(0.00294, 0.00294)
+
+SHOE agus heel_toe_mm=2.96582444570959
+
+GAIT sari stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+GAIT joko stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+GAIT wati stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+GAIT budi stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+GAIT dewi stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+GAIT agus stance slip per sample_mm=0.00007388591766 swing_m=0.07800006866455
+
+OK: Godot HTTP end-to-end enam warga, empat waktu, kontak dan seleksi
+
+
+.
+
+====================== 1 passed, 7 deselected in 55.03s =======================

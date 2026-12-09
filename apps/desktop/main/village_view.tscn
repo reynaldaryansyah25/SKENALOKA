@@ -1,0 +1,156 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://world/village/village.tscn" id="village"]
+[ext_resource type="Script" path="res://main/cameras.gd" id="cameras"]
+
+[ext_resource type="Texture2D" path="res://world/village/materials/daylight.hdr" id="clouds"]
+
+[ext_resource type="Shader" path="res://world/village/sky.gdshader" id="sky_shader"]
+
+[ext_resource type="Theme" path="res://ui/components/desktop_theme.tres" id="hud_theme"]
+
+[sub_resource type="ShaderMaterial" id="Day"]
+shader = ExtResource("sky_shader")
+shader_parameter/panorama = ExtResource("clouds")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Day")
+
+[sub_resource type="Environment" id="Morning"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.8510, 0.8863, 0.9020, 1)
+ambient_light_energy = 0.91
+ambient_light_sky_contribution = 0.25
+fog_enabled = true
+fog_light_color = Color(0.8510, 0.8510, 0.7765, 1)
+fog_density = 0.0026
+fog_sky_affect = 0.12
+
+[sub_resource type="CapsuleShape3D" id="ExplorerBody"]
+radius = 0.28
+height = 1.74
+
+[sub_resource type="SphereShape3D" id="Boom"]
+radius = 0.19
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.08, 0.15, 0.14, 0.88)
+border_width_left = 3
+border_color = Color(0.8431, 0.7373, 0.4784, 1)
+content_margin_left = 14.0
+content_margin_right = 15.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Hint"]
+bg_color = Color(0.08, 0.13, 0.12, 0.86)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Morning")
+
+[node name="MorningSun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, -0.69, 0)
+light_color = Color(1.0000, 0.9216, 0.8039, 1)
+light_energy = 0.82
+shadow_enabled = true
+shadow_opacity = 0.82
+shadow_blur = 1.45
+directional_shadow_split_1 = 0.065
+directional_shadow_split_2 = 0.20
+directional_shadow_split_3 = 0.48
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 58
+
+[node name="Village" parent="." instance=ExtResource("village")]
+
+[node name="Cameras" type="Node3D" parent="."]
+script = ExtResource("cameras")
+
+[node name="Explorer" type="CharacterBody3D" parent="Cameras"]
+position = Vector3(0.65, 0.035, 15.6)
+rotation = Vector3(0, 0.09, 0)
+collision_layer = 2
+collision_mask = 1
+
+[node name="Capsule" type="CollisionShape3D" parent="Cameras/Explorer"]
+position = Vector3(0, 0.87, 0)
+shape = SubResource("ExplorerBody")
+
+[node name="Eyes" type="Camera3D" parent="Cameras/Explorer"]
+position = Vector3(0, 1.65, 0)
+current = true
+fov = 69
+near = 0.09
+
+[node name="Follow" type="Node3D" parent="Cameras"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Cameras/Follow"]
+rotation = Vector3(-0.16, 0, 0)
+spring_length = 3.0
+margin = 0.15
+shape = SubResource("Boom")
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="Cameras/Follow/SpringArm3D"]
+position = Vector3(0, 0, 3.0)
+fov = 61
+near = 0.09
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="HBoxContainer" parent="HUD"]
+anchor_right = 1.0
+offset_left = 20.0
+offset_right = -20.0
+offset_top = 12.0
+theme = ExtResource("hud_theme")
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Brand" type="Label" parent="HUD/Status"]
+text = "Skenaloka Genesis 3D"
+theme_override_colors/font_color = Color(0.94,0.81,0.56,1)
+theme_override_styles/normal = SubResource("Hint")
+
+[node name="Place" type="Label" parent="HUD/Status"]
+text = "Desa Lembah"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9608, 0.9294, 0.8549, 1)
+theme_override_styles/normal = SubResource("Panel")
+
+[node name="CameraPanel" type="PanelContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 64.0
+theme = ExtResource("hud_theme")
+theme_override_styles/panel = SubResource("Hint")
+
+[node name="Modes" type="HBoxContainer" parent="HUD/CameraPanel"]
+theme_override_constants/separation = 5
+
+[node name="Mode" type="Label" parent="HUD/CameraPanel/Modes"]
+text = "Kamera"
+theme_type_variation = &"SecondaryText"
+custom_minimum_size = Vector2(55,0)
+
+[node name="Controls" type="Label" parent="HUD"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -51.0
+offset_bottom = -18.0
+text = "WASD  Jalan     •     Panah / klik + mouse  Lihat     •     F  Kamera     •     G  Rute     •     Esc  Kursor"
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Hint")

@@ -1,0 +1,32 @@
+{
+  "id": "agus",
+  "nama": "Agus",
+  "peran": "Pengangkut",
+  "watak": "Kooperatif dan peka terhadap beban",
+  "motivasi": "Agus memperhatikan siapa yang menunggu muatan. Ia memilih jalur dengan ruang cukup untuk menaruh peti tanpa menghalangi orang lain.",
+  "titik_lemah": "Sering menerima satu tugas tambahan sebelum sempat beristirahat.",
+  "pemicu": "Saat gang terhalang, ia menaruh peti di tempat rata dan memberi jalan terlebih dahulu.",
+  "gestur": "Kedua lutut menekuk sebelum peti terangkat. Langkah mendekat dan memendek selama membawa beban.",
+  "rutinitas": {
+    "pagi": "Memeriksa pegangan peti di pelataran",
+    "siang": "Memindahkan peti dekat rak dan beristirahat",
+    "sore": "Mengembalikan peti kosong ke gudang",
+    "malam": "Mengendurkan bahu dan beristirahat di rumah"
+  },
+  "contoh_ingatan": "Ia memilih pelataran yang kemarin punya ruang cukup untuk berbalik membawa peti.",
+  "properti": "Peti hasil kebun",
+  "kontak": "kedua telapak menahan sisi bawah peti",
+  "durasi_gerak_detik": 4.8,
+  "status": "Arahan desain karakter. Jadwal dan ingatan adalah contoh untuk penyutradaraan.",
+  "aset": {
+    "potret": "potret.webp",
+    "seluruh_tubuh": "siluet.webp",
+    "pose": [
+      "gerak-01.webp",
+      "gerak-02.webp",
+      "gerak-03.webp"
+    ],
+    "model_3d": "../../../apps/desktop/agents/residents/agus.glb",
+    "gerak_3d": "../../../apps/desktop/agents/residents/worker.gd"
+  }
+}
