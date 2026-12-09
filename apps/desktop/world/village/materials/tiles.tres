@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[ext_resource type="Texture2D" path="res://world/village/materials/roof_tiles_14_diffuse.jpg" id="diffuse"]
+[ext_resource type="Texture2D" path="res://world/village/materials/roof_tiles_14_nor_gl.jpg" id="nor_gl"]
+[ext_resource type="Texture2D" path="res://world/village/materials/roof_tiles_14_rough.jpg" id="rough"]
+
+[resource]
+albedo_texture = ExtResource("diffuse")
+roughness_texture = ExtResource("rough")
+roughness_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("nor_gl")
+uv1_triplanar = true
+uv1_scale = Vector3(0.54, 0.54, 0.54)
+texture_filter = 5
