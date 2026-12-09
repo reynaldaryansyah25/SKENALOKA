@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: D:\PROYEK ML DAN AI\SKENALOKA\backend
+configfile: pyproject.toml
+collected 8 items / 7 deselected / 1 selected
+backend\tests\test_godot_http.py Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.91 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+Six visible from (0.0, 24.0, 12.0)
+VIEW six (1280, 720) frames=349 fps=115.974662360872 mean_ms=8.62257306590258
+VIEW pagi (1280, 720) frames=353 fps=117.260125810482 mean_ms=8.52804815864023
+VIEW malam (1280, 720) frames=312 fps=103.778122374364 mean_ms=9.63594230769231
+CONTACT sari work hands_m=(0.0, 0.0) feet_m=(0.00273, 0.00273)
+SHOE sari heel_toe_mm=2.75401375256479
+CONTACT joko work hands_m=(0.0, 0.0) feet_m=(0.00291, 0.00291)
+SHOE joko heel_toe_mm=2.93558975681663
+CONTACT wati buy_food hands_m=(0.000001, 0.000001) feet_m=(0.00276, 0.00276)
+SHOE wati heel_toe_mm=2.7842225972563
+SHOE budi heel_toe_mm=3.02629172801971
+CONTACT dewi work hands_m=(0.0, 0.000001) feet_m=(0.00282, 0.00282)
+SHOE dewi heel_toe_mm=2.84474925138056
+CONTACT agus work hands_m=(0.000001, 0.000001) feet_m=(0.00294, 0.00294)
+SHOE agus heel_toe_mm=2.96582444570959
+OK: Godot HTTP end-to-end enam warga, empat waktu, kontak dan seleksi
+.
+====================== 1 passed, 7 deselected in 41.09s =======================

@@ -1,0 +1,7 @@
+{
+  "live_get_ms": 2.955,
+  "overview_http_ms": 21.071,
+  "compare_http_ms": 40.986,
+  "domain_tick_ms": 0.432,
+  "sqlite_tick_ms": 6.398
+}

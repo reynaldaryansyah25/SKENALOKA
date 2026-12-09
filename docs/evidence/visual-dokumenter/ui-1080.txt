@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: D:\PROYEK ML DAN AI\SKENALOKA\backend
+configfile: pyproject.toml
+collected 8 items / 7 deselected / 1 selected
+
+127.0.0.1 - - [09/Dec/2026 09:22:29] "GET /v1/projects HTTP/1.1" 503 -
+backend\tests\test_godot_http.py Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+OpenGL API 3.3.0 NVIDIA 610.91 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+
+
+Ukuran window uji=(1920, 1080)
+
+Studio siap ms=5517
+
+Dunia siap ms=865
+
+Analytics lengkap ms=363
+
+OK: Godot HTTP end-to-end Studio, grafik, A/B, timeline dan replay
+
+
+.
+
+====================== 1 passed, 7 deselected in 29.06s =======================
