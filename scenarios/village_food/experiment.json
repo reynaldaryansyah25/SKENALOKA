@@ -1,0 +1,11 @@
+{
+  "scenario_id": "village_food",
+  "scenario_version": "1",
+  "seed": 42,
+  "checkpoint_tick": 4,
+  "intervention": "add_food_12",
+  "facility_id": "gudang",
+  "food_delta": 12,
+  "horizon_ticks": 12,
+  "end_tick": 16
+}
