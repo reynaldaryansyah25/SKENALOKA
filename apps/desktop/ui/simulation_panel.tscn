@@ -1,0 +1,173 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/simulation_panel.gd" id="panel"]
+
+[ext_resource type="PackedScene" path="res://ui/experiment_panel.tscn" id="experiment"]
+
+[ext_resource type="Theme" path="res://ui/components/desktop_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="surface"]
+bg_color = Color(0.045,0.118,0.103,0.96)
+border_color = Color(0.28,0.39,0.32,0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="SimulationPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="Bar" type="PanelContainer" parent="."]
+offset_left = 20.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -88.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("surface")
+
+[node name="Box" type="VBoxContainer" parent="Bar"]
+
+[node name="Controls" type="HBoxContainer" parent="Bar/Box"]
+theme_override_constants/separation = 5
+
+[node name="Play" type="Button" parent="Bar/Box/Controls"]
+text = "Jalankan"
+
+[node name="Pause" type="Button" parent="Bar/Box/Controls"]
+text = "Jeda"
+
+[node name="Step" type="Button" parent="Bar/Box/Controls"]
+text = "Langkah"
+
+[node name="Reset" type="Button" parent="Bar/Box/Controls"]
+text = "Atur ulang"
+
+[node name="Speed" type="OptionButton" parent="Bar/Box/Controls"]
+tooltip_text = "Kecepatan simulasi"
+
+[node name="Divider" type="VSeparator" parent="Bar/Box/Controls"]
+
+[node name="People" type="OptionButton" parent="Bar/Box/Controls"]
+tooltip_text = "Pilih warga untuk inspeksi"
+
+[node name="Experiments" type="Button" parent="Bar/Box/Controls"]
+text = "Eksperimen"
+toggle_mode = true
+
+[node name="JournalToggle" type="Button" parent="Bar/Box/Controls"]
+text = "Jurnal"
+toggle_mode = true
+
+[node name="Status" type="Label" parent="Bar/Box"]
+theme_override_font_sizes/font_size = 14
+text = "Menghubungkan ke Python…"
+
+[node name="Notice" type="Label" parent="Bar/Box"]
+visible = false
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1.0, 0.83, 0.51, 1)
+
+[node name="Experiment" parent="Bar/Box" instance=ExtResource("experiment")]
+
+[node name="Inspector" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(318,0)
+grow_horizontal = 0
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -338.0
+offset_right = -20.0
+offset_top = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("surface")
+
+[node name="Box" type="VBoxContainer" parent="Inspector"]
+
+[node name="Header" type="HBoxContainer" parent="Inspector/Box"]
+
+[node name="Name" type="Label" parent="Inspector/Box/Header"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="Close" type="Button" parent="Inspector/Box/Header"]
+text = "×"
+tooltip_text = "Tutup inspektor"
+custom_minimum_size = Vector2(34,30)
+
+[node name="Profile" type="HBoxContainer" parent="Inspector/Box"]
+[node name="Photo" type="TextureRect" parent="Inspector/Box/Profile"]
+custom_minimum_size = Vector2(76,80)
+expand_mode = 1
+stretch_mode = 6
+[node name="Personality" type="Label" parent="Inspector/Box/Profile"]
+custom_minimum_size = Vector2(176,0)
+offset_right = 176.0
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+
+[node name="Summary" type="GridContainer" parent="Inspector/Box"]
+columns = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 4
+
+[node name="Needs" type="GridContainer" parent="Inspector/Box"]
+columns = 2
+theme_override_constants/h_separation = 12
+[node name="HungerLabel" type="Label" parent="Inspector/Box/Needs"]
+text = "Lapar"
+[node name="Hunger" type="ProgressBar" parent="Inspector/Box/Needs"]
+max_value = 12.0
+show_percentage = false
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(120,7)
+size_flags_vertical = 4
+[node name="EnergyLabel" type="Label" parent="Inspector/Box/Needs"]
+text = "Energi"
+[node name="Energy" type="ProgressBar" parent="Inspector/Box/Needs"]
+max_value = 12.0
+show_percentage = false
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(120,7)
+size_flags_vertical = 4
+[node name="HistoryToggle" type="CheckButton" parent="Inspector/Box"]
+text = "Riwayat dan keputusan"
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+
+[node name="Details" type="RichTextLabel" parent="Inspector/Box"]
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 15
+selection_enabled = true
+
+[node name="Follow" type="Button" parent="Inspector/Box"]
+text = "Ikuti warga"
+theme_type_variation = &"NavSelected"
+[node name="Journal" type="PanelContainer" parent="."]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -274.0
+offset_bottom = -108.0
+offset_right = 422.0
+theme_override_styles/panel = SubResource("surface")
+
+[node name="Log" type="RichTextLabel" parent="Journal"]
+theme_override_font_sizes/normal_font_size = 14
+scroll_following = true

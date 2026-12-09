@@ -1,0 +1,66 @@
+config_version=5
+
+[application]
+
+config/name="Skenaloka Genesis 3D"
+config/version="0.1.0"
+run/main_scene="res://main/desktop.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[input]
+
+walk_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":87)]
+}
+walk_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":83)]
+}
+walk_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":65)]
+}
+walk_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":68)]
+}
+walk_fast={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194325)]
+}
+change_camera={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":70)]
+}
+route_debug={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":71)]
+}
+look_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194319)]
+}
+look_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194320)]
+}
+look_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194321)]
+}
+look_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194322)]
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+anti_aliasing/quality/msaa_3d=1

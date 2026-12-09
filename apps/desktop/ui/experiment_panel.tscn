@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/experiment_panel.gd" id="panel"]
+
+[node name="Experiment" type="VBoxContainer"]
+visible = false
+script = ExtResource("panel")
+
+[node name="Context" type="Label" parent="."]
+text = "Menunggu run aktif"
+
+[node name="RunRow" type="HBoxContainer" parent="."]
+
+[node name="Runs" type="OptionButton" parent="RunRow"]
+size_flags_horizontal = 3
+tooltip_text = "Pilih cabang untuk dibuka atau ditinjau"
+
+[node name="Switch" type="Button" parent="RunRow"]
+text = "Aktifkan run"
+
+[node name="CheckpointRow" type="HBoxContainer" parent="."]
+
+[node name="Save" type="Button" parent="CheckpointRow"]
+text = "Save Checkpoint"
+
+[node name="Snapshots" type="OptionButton" parent="CheckpointRow"]
+size_flags_horizontal = 3
+tooltip_text = "Checkpoint proyek · tick dan ID"
+
+[node name="BranchRow" type="HBoxContainer" parent="."]
+
+[node name="Restore" type="Button" parent="BranchRow"]
+text = "Restore"
+
+[node name="Fork" type="Button" parent="BranchRow"]
+text = "Fork A/B"
+
+[node name="Food" type="Button" parent="BranchRow"]
+text = "+12 pangan (B)"
+
+[node name="HistoryRow" type="HBoxContainer" parent="."]
+
+[node name="Tick" type="SpinBox" parent="HistoryRow"]
+prefix = "Tick"
+step = 1.0
+
+[node name="Review" type="Button" parent="HistoryRow"]
+text = "Lihat replay"
+
+[node name="Live" type="Button" parent="HistoryRow"]
+text = "Kembali live"
